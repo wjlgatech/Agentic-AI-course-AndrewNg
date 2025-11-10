@@ -310,4 +310,473 @@ which is how to build multi-agent systems. We have not just one agent, but many 
 7:05
 working in collaboration to complete the task for you. Let's take a look at that in the next video.
 
-### customer service agent
+### Lab: customer service agent
+
+### Multi-agent workflows
+0:00
+We've talked a lot about how to build a single agent to complete tasks for you.
+0:04
+In a multi-agent or multi-agentic workflow, we instead have a collection of multiple agents
+0:09
+collaborate to do things for you.
+0:12
+When some people hear for the first time about multi-agent systems, they wonder, why do I
+0:16
+need multiple agents?
+0:18
+It's just the same LLM that I'm prompting over and over, or just one computer.
+0:22
+Why do I need multiple agents?
+0:25
+I find that one useful analogy is, even though I may do things on a single computer, we do
+0:31
+decompose work in a single computer into maybe multiple processes or multiple threads.
+0:37
+And as a developer, thinking, even though it's one CPU on a computer, say, thinking
+0:42
+about how to take work and decompose it into multiple processes and multi-computer programs
+0:47
+to run, that makes it easier for me as a developer to write code.
+0:52
+And in a similar way too, if you have a complex task to carry out, sometimes, instead of thinking
+0:59
+about how to hire one person to do it for you, you might think about hiring a team of
+1:04
+a few people to do different pieces of the task for you.
+1:08
+And so in practice, I found that for many developers of agentic systems, having this
+1:12
+mental framework of not asking, what's the one person I might hire to do something, but
+1:17
+instead, would it make sense to hire people with three or four different roles to do this
+1:22
+overall task for me, that helps give another way to take a complex thing and decompose
+1:28
+it into sub-tasks and to build for those individual sub-tasks one at a time.
+1:33
+Let's take a look at some examples of how this works.
+1:36
+Take the task of creating marketing assets, say you want to market sunglasses.
+1:40
+Can you come up with a marketing brochure for that?
+1:43
+You might need a researcher on your team to look at trends on sunglasses and what competitors
+1:48
+are offering.
+1:49
+You might also have a graphic designer on your team to render charts or nice-looking
+1:54
+graphics of your sunglasses.
+1:56
+And then also a writer to take the research, take the graphic assets and put it all together
+2:00
+into a nice-looking brochure.
+2:02
+Or to write a research article, you might want a researcher to do online research, a
+2:06
+statistician to calculate statistics, a lead writer, and then an editor to come up with
+2:10
+a polished report.
+2:11
+Or to prepare a legal case, real law firms will often have associates, paralegals, maybe
+2:16
+an investigator.
+2:18
+And we naturally, because of the way human teams do work, can think of different ways
+2:24
+that complex tasks can be broken down into different individuals with different roles.
+2:31
+So these are examples of when a complex task were already naturally decomposed into sub-tasks
+2:38
+that different people with different skills can carry out.
+2:41
+Take the example of creating marketing assets.
+2:44
+Look into detail into what a researcher, graphic designer, and writer might do.
+2:49
+A researcher might have the task of analyzing market trends and researching competitors.
+2:55
+And when designing the research agents, one question to keep in mind is what are the tools
+3:01
+that the researcher may need in order to come up with a research report on market trends
+3:06
+and what competitors are doing.
+3:07
+So one natural tool that an agentic researcher might need to use would be web search.
+3:14
+Because as a human researcher, asked to do these tasks might need to search online in
+3:18
+order to come up with their report.
+3:20
+Or for a graphic designer agent, they might be tasked with creating visualizations and
+3:25
+artwork.
+3:26
+And so what are the tools that an agentic software graphic designer might need?
+3:31
+Well, they may need image generation and manipulation APIs.
+3:36
+Or maybe, similar to what you saw with the coffee machine example, maybe it needs code
+3:41
+execution to generate charts.
+3:44
+And lastly, the writer has transformed the research into report text and marketing copy.
+3:49
+And in this case, they don't need any tools other than what an LLM can already do to generate
+3:54
+text.
+3:55
+In this and the next video, I'm going to use these purple boxes to denote an agent.
+4:00
+And the way you build individual agents is by prompting an LLM to play the role of a
+4:06
+researcher or a graphic designer or a writer, depending on which agent it is part of.
+4:11
+So for example, for the research agents, you might prompt it to say, you are a research
+4:15
+agent, expert at analyzing market trends and competitors, carry out online research to
+4:22
+analyze market trends for the sunglasses product and give a summary as well of what competitors
+4:26
+are doing.
+4:27
+So that would allow you to build a researcher agent.
+4:30
+And similarly, by prompting an LLM to act as a graphic designer with the appropriate
+4:35
+tools and to act as a writer, that's how you can build a graphic designer as well as
+4:41
+a writer agent.
+4:43
+Having built these three agents, one way to have them work together to generate your final
+4:49
+reports would be to use a simple linear audit workflow or a linear plan in this case.
+4:56
+So if you want to create a summer marketing campaign for sunglasses, you might give that
+5:00
+prompt to the research agents.
+5:02
+The research agent then writes a report that says, here are the current sunglasses trends
+5:06
+and competitive offerings.
+5:08
+This research report can then be fed to the graphic designer that looks at the data the
+5:13
+research has found and creates a few data visualizations and artwork options.
+5:17
+All these assets can then be passed to the writer that then takes the research and the
+5:23
+graphic output and writes the final marketing brochure.
+5:27
+The advantage of building a multi-agent workflow in this case is when designing a researcher
+5:32
+or graphic designer or writer, you can focus on one thing at a time.
+5:36
+So I can spend some time building maybe the best graphic designer agents I can, while
+5:41
+maybe my collaborators are building research agents and writer agents.
+5:45
+And in the end, we string it all together to come up with this multi-agent system.
+5:50
+And in some cases, I'm seeing developers start to reuse some agents as well.
+5:56
+So having built a graphic designer for marketing brochures, maybe I'll think about if I can
+6:01
+build a more general graphic designer that can help me write marketing brochures as well
+6:05
+as social media posts, as well as help me illustrate online webpages.
+6:10
+So by coming up with what are the agents you might hire to do a task, and this will sometimes
+6:16
+correspond to who are the types of human employees you might hire to do a task.
+6:22
+You can come up with a workflow like this with maybe even building agents that you could
+6:27
+choose to reuse in other applications as well.
+6:30
+Now, what you see here is a linear plan where one agent, the researcher does his work, then
+6:36
+the graphic designer, and then the writer.
+6:38
+With agents, you can also, as an alternative to a linear plan, you can also have agents
+6:44
+interact with each other in more complex ways.
+6:47
+Let me illustrate with an example of planning using multiple agents.
+6:51
+So previously, you saw how we may give an LLM a set of tools that we can call to carry
+6:56
+out different tasks.
+6:57
+In what I want to show you, we will instead give an LLM the option to call on different
+7:03
+agents to ask the different agents to help complete different tasks.
+7:07
+So in detail, you might write a prompt like you're a marketing manager, have the following
+7:11
+team of agents to work with, and then give a description of the agents.
+7:14
+And this is very much similar to what we're doing with planning and using tools, except
+7:19
+the tools, the green boxes, are replaced with agents, these purple boxes that the LLM can
+7:24
+call on.
+7:25
+You can also ask it to return a step-by-step plan to carry out the user's request.
+7:28
+And in this case, the LLM may ask the researcher to research current sunglasses trends and
+7:33
+then report back.
+7:34
+Then it will ask the graphic designer to create the images and then report back, then ask
+7:38
+the writer to create a report, and then maybe the LLM will choose to review or reflect on
+7:42
+and improve the report one final time.
+7:45
+In executing this plan, you would then take the step one text of the researcher, carry
+7:50
+out research, then pass that to the graphic designer, pass it to the writer, and then
+7:55
+maybe do one final reflection step, and then you'd be done.
+7:59
+One interesting view of this workflow is as if you have these three agents up here, but
+8:04
+this LLM on the left is actually like a fourth agent that's a marketing manager, that is
+8:10
+a manager of a marketing team, that is setting direction and then delegating tasks to the
+8:15
+researcher, the graphic designer, and the writer agents.
+8:18
+So this becomes actually a collection of four agents for a marketing manager agent coordinating
+8:22
+the work of the researcher, the graphic designer, and the writer.
+8:26
+In this video, you saw two communication patterns.
+8:30
+One was a linear one where your agents took actions one at a time until you got to the
+8:35
+end.
+8:36
+And the second had a marketing manager coordinating the activity of a few other agents.
+8:41
+It turns out that one of the key design decisions you may end up having to make when building
+8:46
+multi-agentic systems is what is the communication pattern between your different agents?
+8:51
+This is an area of hard research and there are multiple patterns emerging, but in the
+8:56
+next video, I want to show you what are some of the most common communication patterns
+8:59
+for getting your agents to work with each other.
+9:02
+Let's go see that in the next video.
+
+### Lab: Market Research Team
+
+
+### Quiz
+Module 5 quiz
+Pass ・ 10/10 points earned
+
+You must earn 8/10 points to pass.
+
+Question 1:
+
+1/1 points
+What distinguishes the planning design pattern from hardcoded workflows in agentic AI systems?
+
+
+Planning allows agents to dynamically determine the sequence of actions needed for different tasks rather than following predetermined steps
+
+Correct
+This captures the key advantage - instead of hardcoding specific sequences, planning lets agents autonomously decide what steps to take based on the specific request, like determining whether to check inventory first or search descriptions first.
+
+
+Planning patterns focus on storing and retrieving information from previous interactions
+
+
+Planning patterns require human approval before executing each step of the workflow
+
+
+Planning enables agents to request user feedback during task execution for better results
+
+Question 2:
+
+1/1 points
+What is a key advantage of allowing an LLM to generate and execute code as a form of planning, instead of providing a predefined tool for every possible task?
+
+
+Letting an LLM generate and execute code enables flexible, complex planning without needing to predefine specific tools for every task.
+
+Correct
+By allowing the LLM to write and execute code, it can leverage the full power of programming languages and libraries to solve a wide variety of tasks without requiring a separate tool for each scenario.
+
+
+Letting an LLM generate and execute code reduces the occurrence of runtime errors compared to using predefined tools.
+
+
+Letting an LLM generate and execute code enables automated reuse of previously generated code snippets to streamline similar future tasks.
+
+
+Letting an LLM generate and execute code reduces manual data preparation by automatically handling edge cases and validating inputs in the generated script.
+
+Question 3:
+
+1/1 points
+How does planning differ from simply giving an LLM access to multiple tools?
+
+
+Planning requires the LLM to use all available tools in a predetermined sequence
+
+
+Planning only works when the LLM has access to code execution tools specifically
+
+
+Planning enables the LLM to determine both which tools to use and in what order, rather than just deciding when to call predefined tools
+
+Correct
+With planning, the LLM creates a multi-step strategy that decides the sequence and combination of tool usage, whereas basic tool access only lets the LLM choose whether to call individual tools.
+
+
+Planning eliminates the need for the LLM to have access to any external tools
+
+Question 4:
+
+1/1 points
+Why might you design a multi-agent system instead of using a single agent for complex tasks?
+
+
+Just like hiring a team with different roles, you can focus on building specialized agents for different subtasks rather than one agent trying to do everything
+
+Correct
+The lessons use the analogy of hiring people with different roles - a researcher, graphic designer, and writer each have specialized skills, making it easier to develop and manage each part of the system.
+
+
+Multi-agent systems use fewer computational resources than single comprehensive agents
+
+
+Multi-agent systems eliminate the need for prompt engineering since each agent has preset instructions
+
+
+Multi-agent systems automatically run faster because multiple agents work simultaneously
+
+Question 5:
+
+1/1 points
+What is a key trade-off when adopting planning and multi-agent design patterns in agentic AI systems?
+
+
+Increased flexibility allows broader task coverage but reduces predictability and control over agent actions and outcomes
+
+Correct
+By allowing agents to plan or coordinate dynamically, you enable them to handle a wider variety of tasks, but you also lose some direct oversight and predictability over their actions and final outputs.
+
+
+Increased flexibility allows narrower task coverage while strengthening developer oversight of multi-agent coordination and performance outcomes
+
+
+Increased flexibility allows dynamic resource reallocation and improves developer oversight over agent decision-making
+
+
+Increased flexibility in planning and multi-agent workflows simplifies coordination protocols and enhances developer control over agent decisions
+
+Question 6:
+
+1/1 points
+When prompting an LLM to create a plan, what output format is recommended for reliable execution?
+
+
+Plain text descriptions that can be easily read by humans
+
+
+JSON format with clearly defined keys and values for each step
+
+Correct
+JSON format allows downstream code to cleanly parse exactly what the steps are, what tools to use, and what arguments to pass, making execution more reliable and unambiguous.
+
+
+Markdown format with numbered lists and bullet points
+
+
+XML format is the only acceptable option for plan generation
+
+Question 7:
+
+1/1 points
+A software development team uses multiple agents: a Code Reviewer that checks for bugs, a Documentation Writer that creates user guides, and a Deployment Agent that handles releases. If they want the Code Reviewer to coordinate the work of the other two agents, which communication pattern would they be implementing?
+
+
+Hierarchical communication, where the Code Reviewer acts as a manager directing the other agents
+
+Correct
+In hierarchical communication, one agent (the Code Reviewer) takes a management role, coordinating and directing the work of subordinate agents (Documentation Writer and Deployment Agent).
+
+
+Peer-to-peer communication, where agents share equal status in decision-making
+
+
+All-to-all communication, where every agent can communicate with every other agent freely
+
+
+Linear communication, where each agent works sequentially without coordination
+
+Question 8:
+
+1/1 points
+Which statement best compares the structure and coordination of linear, hierarchical, and all-to-all communication patterns in multi-agent systems?
+
+
+Linear patterns prompt each agent to broadcast data; hierarchical patterns rely on peer consensus; all-to-all assigns oversight for collaboration.
+
+
+Linear patterns forward messages in cycles among agents; hierarchical patterns distribute control equally; all-to-all uses channels for limited coordination.
+
+
+Linear patterns pass outputs stepwise between agents; hierarchical patterns use a manager to coordinate; all-to-all allows unrestricted agent communication.
+
+Correct
+Linear patterns connect agents in a sequence, hierarchical patterns organize agents under a central coordinator, and all-to-all patterns let any agent communicate with any other.
+
+
+Linear patterns revolve around iterative tasks among participants; hierarchical patterns grant shared authority; all-to-all restricts messaging to specific agent groups.
+
+Question 9:
+
+1/1 points
+Why is planning with code execution often more powerful than planning with predefined tool calls for data analysis tasks?
+
+
+Code execution gives access to hundreds of built-in functions from libraries like Pandas, avoiding the need to create custom tools for every possible data query
+
+Correct
+Rather than creating separate tools for each type of analysis (filtering, grouping, calculating statistics), agents can use the rich ecosystem of programming libraries that already contain extensive functionality.
+
+
+Code execution allows agents to store intermediate results more efficiently than tool-based approaches
+
+
+Code execution runs faster than individual tool calls because it processes data locally
+
+
+Code execution provides better error messages when plans fail to execute properly
+
+Question 10:
+
+1/1 points
+After completing this course on agentic AI workflows, what application building skills have you developed?
+
+
+Design Patterns for Agentic AI systems
+
+
+How to let LLMs use tools
+
+
+How to create evals and carry out error analysis of Agentic AI workflows
+
+
+All of the above
+
+Correct
+Congratulations on making it to the end of the course!
